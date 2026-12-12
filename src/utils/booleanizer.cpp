@@ -26,15 +26,15 @@ namespace utils {
     CR_STR existingISOCode,
     CR_STR input
   ) {
+    PAIR2<int, bool> intDefstat = Scanner::stringToNumber<int>(input);
+
     // input is not zero
-    if (Scanner::stringToNumber<int>(input).first) {
+    if (intDefstat.first) {
       return BOOLEANIZER_TRUE;
     }
-    else { // input is zero or text
-      if (input == "0") {
-        return BOOLEANIZER_FALSE;
-      }
-      else {
+    else {
+      // input is text
+      if (intDefstat.second) {
         // terms are always case-insensitive
         std::string uppercase = StrTool::copyStringToUppercase(input),
           lowercase = StrTool::copyStringToLowercase(input);
@@ -53,6 +53,8 @@ namespace utils {
           }
         }
       }
+      // input is zero
+      else return BOOLEANIZER_FALSE;
     }
 
     // input does not match any terms
