@@ -31,12 +31,16 @@ namespace mini_tools {
   concept LETTER =
     std::is_same_v<T, char> ||
     std::is_same_v<T, unsigned char> ||
-    std::is_same_v<T, wchar_t>;
+    std::is_same_v<T, wchar_t> ||
+    std::is_same_v<T, char8_t> ||
+    std::is_same_v<T, char16_t> ||
+    std::is_same_v<T, char32_t>;
 
   template <typename T>
   concept STRING =
     std::is_same_v<T, std::string> ||
     std::is_same_v<T, std::wstring> ||
+    std::is_same_v<T, std::u8string> ||
     std::is_same_v<T, std::u16string> ||
     std::is_same_v<T, std::u32string>;
 
