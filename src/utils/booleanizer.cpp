@@ -27,7 +27,7 @@ namespace utils {
     CR_STR input
   ) {
     // input is not zero
-    if (Scanner::stringToNumber<int>(input)) {
+    if (Scanner::stringToNumber<int>(input).first) {
       return BOOLEANIZER_TRUE;
     }
     else { // input is zero or text

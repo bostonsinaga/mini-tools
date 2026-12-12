@@ -27,8 +27,9 @@ namespace utils {
 
     /** Primitive Data Type Parsers */
 
+    // return number and status of created as default (Y/n)
     template <NUMBER T>
-    static T stringToNumber(CR_STR str);
+    static PAIR2<T, bool> stringToNumber(CR_STR str);
 
     template <NUMBER T>
     static VEC_STR numbersToStrings(CR_VEC<T> numbers);

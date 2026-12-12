@@ -7,43 +7,43 @@ namespace utils {
   /** Primitive Data Type Detectors */
 
   template <NUMBER T>
-  T Scanner::stringToNumber(CR_STR str) {
-
+  PAIR2<T, bool> Scanner::stringToNumber(CR_STR str) {
     // select all available number conversion types
     try {
       if constexpr (std::is_same_v<T, int>) {
-        return std::stoi(str);
+        return { std::stoi(str), false };
       }
       else if constexpr (std::is_same_v<T, long>) {
-        return std::stol(str);
+        return { std::stol(str), false };
       }
       else if constexpr (std::is_same_v<T, LLI>) {
-        return std::stoll(str);
+        return { std::stoll(str), false };
       }
       else if constexpr (std::is_same_v<T, ULI>) {
-        return std::stoul(str);
+        return { std::stoul(str), false };
       }
       else if constexpr (std::is_same_v<T, ULLI>) {
-        return std::stoull(str);
+        return { std::stoull(str), false };
       }
       else if constexpr (std::is_same_v<T, float>) {
-        return std::stof(str);
+        return { std::stof(str), false };
       }
       else if constexpr (std::is_same_v<T, double>) {
-        return std::stod(str);
+        return { std::stod(str), false };
       }
       else if constexpr (std::is_same_v<T, LD>) {
-        return std::stold(str);
+        return { std::stold(str), false };
       }
-      else return std::stoi(str);
+      else return { std::stoi(str), false };
     }
     catch (...) {}
 
     /**
      * The 'str' is empty or 'str' does not contain numbers
      * or does not start with a number or decimal point.
+     * The converted number created as default.
      */
-    return T();
+    return { T(), true };
   }
 
   template <NUMBER T>
@@ -87,7 +87,7 @@ namespace utils {
           Scanner::isSeparator(text, i) &&
           numStr.length() > 0
         ) {
-          numVec.push_back(Scanner::stringToNumber<T>(numStr));
+          numVec.push_back(Scanner::stringToNumber<T>(numStr).first);
           hasDecimalPoint = false;
           numStr = "";
         }

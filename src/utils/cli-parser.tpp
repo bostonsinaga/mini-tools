@@ -102,7 +102,7 @@ namespace utils {
     }
     else if constexpr (std::is_same_v<W, double>) {
       selectMainUnormap<W>()[keyword].first.push_back(
-        utils::Scanner::stringToNumber<double>(raw)
+        utils::Scanner::stringToNumber<double>(raw).first
       );
     }
     else selectMainUnormap<W>()[keyword].first.push_back(raw);

@@ -526,7 +526,7 @@ namespace Timer {
 
     /** 1st: The year test */
 
-    int yyyy = Scanner::stringToNumber<int>(com_str_arr[idx[YYYY_K]]);
+    int yyyy = Scanner::stringToNumber<int>(com_str_arr[idx[YYYY_K]]).first;
 
     // outside of possible recognized years
     if (yyyy < recognizedYearsInterval.min() ||
@@ -545,7 +545,7 @@ namespace Timer {
 
     /** 2nd: The month test */
 
-    int mm = Scanner::stringToNumber<int>(com_str_arr[idx[MM_J]]);
+    int mm = Scanner::stringToNumber<int>(com_str_arr[idx[MM_J]]).first;
 
     // 'mm' may be a word
     if (mm == 0) {
@@ -576,7 +576,7 @@ namespace Timer {
 
     /** 3rd: The day test */
 
-    int dd = Scanner::stringToNumber<int>(com_str_arr[idx[DD_I]]);
+    int dd = Scanner::stringToNumber<int>(com_str_arr[idx[DD_I]]).first;
     bool isLeapYYYY = Date::isLeapYear(yyyy);
 
     // outside of possible month days
