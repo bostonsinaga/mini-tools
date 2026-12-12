@@ -26,33 +26,37 @@ namespace utils {
     CR_STR existingISOCode,
     CR_STR input
   ) {
-    // input is zero or text
-    if (!Scanner::stringToNumber<int>(input)) {
+    // input is not zero
+    if (Scanner::stringToNumber<int>(input)) {
+      return BOOLEANIZER_TRUE;
+    }
+    else { // input is zero or text
+      if (input == "0") {
+        return BOOLEANIZER_FALSE;
+      }
+      else {
+        // terms are always case-insensitive
+        std::string uppercase = StrTool::copyStringToUppercase(input),
+          lowercase = StrTool::copyStringToLowercase(input);
 
-      // terms are always case-insensitive
-      std::string uppercase = StrTool::copyStringToUppercase(input),
-        lowercase = StrTool::copyStringToLowercase(input);
+        if (hasISOCode(existingISOCode)) {
+          // false
+          for (CR_STR term : falseTerms[existingISOCode]) {
+            if (uppercase == term) return BOOLEANIZER_FALSE;
+            else if (lowercase == term) return BOOLEANIZER_FALSE;
+          }
 
-      if (hasISOCode(existingISOCode)) {
-        // false
-        for (CR_STR term : falseTerms[existingISOCode]) {
-          if (uppercase == term) return BOOLEANIZER_FALSE;
-          else if (lowercase == term) return BOOLEANIZER_FALSE;
-        }
-
-        // true
-        for (CR_STR term : trueTerms[existingISOCode]) {
-          if (uppercase == term) return BOOLEANIZER_TRUE;
-          else if (lowercase == term) return BOOLEANIZER_TRUE;
+          // true
+          for (CR_STR term : trueTerms[existingISOCode]) {
+            if (uppercase == term) return BOOLEANIZER_TRUE;
+            else if (lowercase == term) return BOOLEANIZER_TRUE;
+          }
         }
       }
-
-      // input does not match any terms
-      return BOOLEANIZER_OTHER;
     }
 
-    // input is not zero
-    return BOOLEANIZER_TRUE;
+    // input does not match any terms
+    return BOOLEANIZER_OTHER;
   }
 
   bool Booleanizer::hasISOCode(CR_STR existingISOCode) {
