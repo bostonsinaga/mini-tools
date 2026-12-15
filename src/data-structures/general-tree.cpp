@@ -28,23 +28,39 @@ namespace data_structures {
     return false;
   }
 
-  void GeneralTree::setParent(GeneralTree *object) {
-    if (object) xsetParent(object);
+  bool GeneralTree::setParent(GeneralTree *object) {
+    if (object) {
+      xsetParent(object);
+      return true;
+    }
+    return false;
   }
 
-  void GeneralTree::addChild(GeneralTree *object) {
-    if (object) xaddChild(object);
+  bool GeneralTree::addChild(GeneralTree *object) {
+    if (object) {
+      xaddChild(object);
+      return true;
+    }
+    return false;
   }
 
-  void GeneralTree::removeChild(GeneralTree *child) {
-    if (hasChild(child)) child->destroy();
+  bool GeneralTree::removeChild(GeneralTree *child) {
+    if (hasChild(child)) {
+      child->destroy();
+      return true;
+    }
+    return false;
   }
 
-  void GeneralTree::releaseChild(GeneralTree *child) {
-    if (hasChild(child)) child->detach();
+  bool GeneralTree::releaseChild(GeneralTree *child) {
+    if (hasChild(child)) {
+      child->detach();
+      return true;
+    }
+    return false;
   }
 
-  void GeneralTree::movePointer(CR_INT steps) {
+  bool GeneralTree::movePointer(CR_INT steps) {
     if (children && !children->alone()) {
       if (steps < 0) {
         for (int i = 0; i < std::abs(steps); i++) {
@@ -54,20 +70,36 @@ namespace data_structures {
       else for (int i = 0; i < steps; i++) {
         children = static_cast<GeneralTree*>(children->next());
       }
+
+      return true;
     }
+
+    return false;
   }
 
-  void GeneralTree::resetPointer() {
+  bool GeneralTree::setPointer(GeneralTree *child) {
+    if (hasChild(child)) {
+      children = static_cast<GeneralTree*>(child);
+      return true;
+    }
+    return false;
+  }
+
+  bool GeneralTree::resetPointer() {
     if (children) {
       children = static_cast<GeneralTree*>(children->head());
+      return true;
     }
+    return false;
   }
 
-  void GeneralTree::cleanChildren() {
+  bool GeneralTree::cleanChildren() {
     if (children && !LinkedList::Metadata::iteratings[start]) {
       children->xannihilate();
       children = nullptr;
+      return true;
     }
+    return false;
   }
 
   void GeneralTree::traverse(

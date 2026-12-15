@@ -31,20 +31,21 @@ namespace data_structures {
     GeneralTree *getChildren() { return children; }
     bool hasChild(GeneralTree *child);
 
-    virtual void setParent(GeneralTree *object);
-    virtual void addChild(GeneralTree *object);
-    virtual void removeChild(GeneralTree *child);
-    virtual void releaseChild(GeneralTree *child);
-    virtual void cleanChildren();
-
-    // change 'children' address to 'children->start'
-    virtual void resetPointer();
+    virtual bool setParent(GeneralTree *object);
+    virtual bool addChild(GeneralTree *object);
+    virtual bool removeChild(GeneralTree *child);
+    virtual bool releaseChild(GeneralTree *child);
+    virtual bool cleanChildren();
 
     /**
      * Move left or right by a number of steps
      * to select a linked list node (the children).
      */
-    virtual void movePointer(CR_INT steps);
+    virtual bool movePointer(CR_INT steps);
+
+    // change children address
+    virtual bool setPointer(GeneralTree *child);
+    virtual bool resetPointer();
 
     // iterate through child nodes until reaching the leaves
     virtual void traverse(
