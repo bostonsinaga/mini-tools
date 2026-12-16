@@ -1,0 +1,18 @@
+@echo off
+rmdir /s /q "mini-tools" 2>nul & mkdir "mini-tools"
+mkdir "mini-tools\lib"
+robocopy "..\includes" "mini-tools\includes" /E
+copy "..\build\src\libmini-tools.a" "mini-tools\lib\libmini-tools.a"
+copy "..\src\algorithms\sorters\bubble.tpp" "mini-tools\includes\algorithms\sorters\bubble.tpp"
+copy "..\src\algorithms\sorters\comb.tpp" "mini-tools\includes\algorithms\sorters\comb.tpp"
+copy "..\src\algorithms\sorters\insertion.tpp" "mini-tools\includes\algorithms\sorters\insertion.tpp"
+copy "..\src\algorithms\sorters\merge.tpp" "mini-tools\includes\algorithms\sorters\merge.tpp"
+copy "..\src\algorithms\sorters\quick.tpp" "mini-tools\includes\algorithms\sorters\quick.tpp"
+copy "..\src\algorithms\sorters\selection.tpp" "mini-tools\includes\algorithms\sorters\selection.tpp"
+copy "..\src\algorithms\round-robin.tpp" "mini-tools\includes\algorithms\round-robin.tpp"
+copy "..\src\utils\cli-parser.tpp" "mini-tools\includes\utils\cli-parser.tpp"
+copy "..\src\utils\pair-tool.tpp" "mini-tools\includes\utils\pair-tool.tpp"
+copy "..\src\utils\printer.tpp" "mini-tools\includes\utils\printer.tpp"
+copy "..\src\utils\random-words.tpp" "mini-tools\includes\utils\random-words.tpp"
+copy "..\src\utils\scanner.tpp" "mini-tools\includes\utils\scanner.tpp"
+copy "..\src\utils\vec-tool.tpp" "mini-tools\includes\utils\vec-tool.tpp"
