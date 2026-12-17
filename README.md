@@ -28,13 +28,15 @@
     - _vec-tool_
 
 ## How to Install:
-* **Prebuild Binary:**
+* **Pre-built Binary:**
   1. Open release page
   2. Download the latest bundled zip
   3. Extract folder ```mini-tools``` into your project
   4. Then register it into your ```CMakeLists.txt```
       ```txt
-        cmake_minimum_required(VERSION 3.10)
+        cmake_minimum_required(VERSION 3.20)
+        set(CMAKE_CXX_STANDARD 20)
+        set(CMAKE_CXX_STANDARD_REQUIRED ON)
         project(MyProject)
 
         add_library(mini-tools STATIC IMPORTED)
@@ -48,13 +50,22 @@
         target_link_libraries(MyProgram PRIVATE mini-tools)
       ```
   5. Or you can directly use this GCC command instead:\
-     ```g++ main.cpp -Imini-tools/includes -Lmini-tools/lib -lmini-tools -o MyProgram```
+      ```g++ main.cpp -Imini-tools/includes -Lmini-tools/lib -lmini-tools -o MyProgram```
 * **Build with CMake:**
   1. Clone repo or download repo zip
-  2. Open terminal and call these commands:
-     ```cd build-scripts```\
-     ```build.cmd```\
-     ```compile.cmd```
+  2. Open terminal and run these commands:
+    + _Linux_
+      ```sh
+        cd build-scripts/linux
+        sh build.sh
+        sh compile.sh
+      ```
+    + _Windows_
+      ```cmd
+        cd build-scripts/windows
+        build.cmd
+        compile.cmd
+      ```
 
 ## Examples of Use:
 * **Data Structure**
