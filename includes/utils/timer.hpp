@@ -46,15 +46,15 @@ namespace Timer {
     static const int monthDays[12][2];
 
     enum FORMAT_CODE {
-      LITTLE_ENDIAN,  // dd-mm-yyyy
-      MIDDLE_ENDIAN,  // mm-dd-yyyy
-      BIG_ENDIAN      // yyyy-mm-dd
+      FORMAT_LITTLE_ENDIAN,  // dd-mm-yyyy
+      FORMAT_MIDDLE_ENDIAN,  // mm-dd-yyyy
+      FORMAT_BIG_ENDIAN      // yyyy-mm-dd
     };
 
     Stopwatch stopwatch;
     inline static bool usingZeroPrefix = true;
     inline static size_t maxNumberOfLeadingZeros = 3;
-    inline static FORMAT_CODE formatCode = LITTLE_ENDIAN;
+    inline static FORMAT_CODE formatCode = FORMAT_LITTLE_ENDIAN;
     inline static std::string languageKey = "en";
 
   private:

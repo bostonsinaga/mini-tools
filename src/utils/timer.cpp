@@ -402,15 +402,15 @@ namespace Timer {
 
   std::string Date::numericStringify(CR_STR separator) const {
     switch (Date::formatCode) {
-      case LITTLE_ENDIAN:
+      case FORMAT_LITTLE_ENDIAN:
         return applyZeroPrefixDate()
           + separator + applyZeroPrefixMonth()
           + separator + applyZeroPrefixYearWithChristTimeSign();
-      case MIDDLE_ENDIAN:
+      case FORMAT_MIDDLE_ENDIAN:
         return applyZeroPrefixMonth()
           + separator + applyZeroPrefixDate()
           + separator + applyZeroPrefixYearWithChristTimeSign();
-      case BIG_ENDIAN:
+      case FORMAT_BIG_ENDIAN:
         return applyZeroPrefixYearWithNumberSign()
           + separator + applyZeroPrefixMonth()
           + separator + applyZeroPrefixDate();
@@ -420,15 +420,15 @@ namespace Timer {
 
   std::string Date::capitalizedStringify(CR_INT longShortIndex) const {
     switch (Date::formatCode) {
-      case LITTLE_ENDIAN:
+      case FORMAT_LITTLE_ENDIAN:
         return applyZeroPrefixDate()
           + ' ' + getCapitalizedNamedMonth(longShortIndex)
           + ' ' + applyZeroPrefixYearWithChristTimeSign();
-      case MIDDLE_ENDIAN:
+      case FORMAT_MIDDLE_ENDIAN:
         return getCapitalizedNamedMonth(longShortIndex)
           + ' ' + applyZeroPrefixDate()
           + ' ' + applyZeroPrefixYearWithChristTimeSign();
-      case BIG_ENDIAN:
+      case FORMAT_BIG_ENDIAN:
         return applyZeroPrefixYearWithNumberSign()
           + ' ' + getCapitalizedNamedMonth(longShortIndex)
           + ' ' + applyZeroPrefixDate();
@@ -438,15 +438,15 @@ namespace Timer {
 
   std::string Date::allCapsStringify(CR_INT longShortIndex) const {
     switch (Date::formatCode) {
-      case LITTLE_ENDIAN:
+      case FORMAT_LITTLE_ENDIAN:
         return applyZeroPrefixDate()
           + ' ' + getAllCapsNamedMonth(longShortIndex)
           + ' ' + applyZeroPrefixYearWithChristTimeSign();
-      case MIDDLE_ENDIAN:
+      case FORMAT_MIDDLE_ENDIAN:
         return getAllCapsNamedMonth(longShortIndex)
           + ' ' + applyZeroPrefixDate()
           + ' ' + applyZeroPrefixYearWithChristTimeSign();
-      case BIG_ENDIAN:
+      case FORMAT_BIG_ENDIAN:
         return applyZeroPrefixYearWithNumberSign()
           + ' ' + getAllCapsNamedMonth(longShortIndex)
           + ' ' + applyZeroPrefixDate();
@@ -738,17 +738,17 @@ namespace Timer {
     int comCtr = DD_I;
 
     // directing 'idx' to corresponding date format position
-    if (Date::formatCode == Date::LITTLE_ENDIAN) {
+    if (Date::formatCode == Date::FORMAT_LITTLE_ENDIAN) {
       idx[DD_I] = 0;
       idx[MM_J] = 1;
       idx[YYYY_K] = 2;
     }
-    else if (Date::formatCode == Date::MIDDLE_ENDIAN) {
+    else if (Date::formatCode == Date::FORMAT_MIDDLE_ENDIAN) {
       idx[DD_I] = 1;
       idx[MM_J] = 0;
       idx[YYYY_K] = 2;
     }
-    else if (Date::formatCode == Date::BIG_ENDIAN) {
+    else if (Date::formatCode == Date::FORMAT_BIG_ENDIAN) {
       idx[DD_I] = 2;
       idx[MM_J] = 1;
       idx[YYYY_K] = 0;
