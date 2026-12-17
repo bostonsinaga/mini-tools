@@ -1,2 +1,2 @@
 @echo off
-ninja -C "..\..\build"
+cmake --build "../../build" -j

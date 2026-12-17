@@ -1,2 +1,2 @@
 @echo off
-cmake --build "..\..\build" --target clean
+cmake --build "../../build" --target clean
