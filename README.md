@@ -51,6 +51,7 @@
       ```
   5. Or you can directly use this GCC command instead:\
       ```g++ main.cpp -Imini-tools/includes -Lmini-tools/lib -lmini-tools -o MyProgram```
+
 * **Build with CMake:**
   1. Clone repo or download repo zip
   2. Open terminal and run these commands:
